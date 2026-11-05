@@ -13,6 +13,7 @@ services:
       - WIREGUARD_PRESHARED_KEY=${WIREGUARD_PRESHARED_KEY}
       - WIREGUARD_ADDRESSES=${WIREGUARD_ADDRESSES}
       - FIREWALL_OUTBOUND_SUBNETS=${LOCAL_SUBNET}
+      - SERVER_COUNTRIES=${SERVER_COUNTRIES}
       - TZ=${TZ}
     ports:
       - "${PROWLARR_PORT}:9696"   # prowlarr
@@ -107,6 +108,29 @@ services:
       - JELLYFIN_PublishedServerUrl=http://${SERVER_IP}:${JELLYFIN_PORT}
     extra_hosts:
       - 'host.docker.internal:host-gateway'
+
+  seerr:
+    image: ghcr.io/seerr-team/seerr:latest
+    init: true
+    container_name: seerr
+    environment:
+      - LOG_LEVEL=debug
+      - TZ=${TZ}
+    ports:
+      - ${SEERR_PORT}:5055
+    volumes:
+      - ./seerr/config:/app/config
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1
+      start_period: 20s
+      timeout: 3s
+      interval: 15s
+      retries: 3
+    security_opt:
+      - no-new-privileges
+    cap_drop:
+      - ALL
+    restart: unless-stopped
 
   #Passing through VPN
   qbittorrent:

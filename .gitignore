@@ -22,6 +22,7 @@ media-stack/prowlarr
 media-stack/qbittorrent
 media-stack/radarr
 media-stack/sonarr
+media-stack/seerr
 
 # Pi-hole
 pihole/etc-pihole

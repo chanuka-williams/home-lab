@@ -7,6 +7,7 @@ mkdir -p \
   ./radarr/config \
   ./sonarr/config \
   ./jellyfin/config \
+  ./seerr/config \
   ./jellyfin/cache \
   ./qbittorrent/config \
   /mnt/macbox/media/downloads \
