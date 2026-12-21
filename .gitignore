@@ -6,9 +6,10 @@
 homeassistant/data/
 
 # Nextcloud Data
+nextcloud/config/
 nextcloud/data/
 nextcloud/db/
-nextcloud/config/
+nextcloud/html/
 
 # Minecraft / Crafty Data
 minecraft/crafty-data/
